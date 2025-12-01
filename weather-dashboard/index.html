@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+  
+  <header class="top-bar">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>☁️ Dashboard Cuaca</h1>
+        <p class="greeting" id="greetingText">Selamat Pagi</p>
+      </div>
+
+      <div class="header-right">
+        <div class="location-display" id="currentLocationName">
+          📍 Pilih kota
+        </div>
+
+        <div class="control-group">
+          <button id="unitC" class="control-btn active">°C</button>
+          <button id="unitF" class="control-btn">°F</button>
+        </div>
+
+        <div class="theme-switch">
+          <input type="checkbox" id="themeToggle" class="theme-checkbox" />
+          <label for="themeToggle" class="theme-label">
+            <span class="theme-icon sun">☀️</span>
+            <span class="theme-icon moon">🌙</span>
+          </label>
+        </div>
+
+        <button id="refreshBtn" class="icon-btn" title="Refresh">
+          Perbarui
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <section class="search-section">
+      <div class="search-wrapper">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Cari kota..."
+            autocomplete="off"
+          />
+          <button id="searchBtn">Cari</button>
+        </div>
+
+        <ul id="suggestions" class="suggestions-list hidden"></ul>
+      </div>
+    </section>
+
+    <div id="globalLoading" class="global-loading hidden">
+      <div class="loading-spinner"></div>
+      <p>Memuat data cuaca...</p>
+    </div>
+
+    <main class="dashboard">
+      
+      <div class="dashboard-left">
+        
+        <section class="card card-hero">
+          <div id="currentLoading" class="loading-inline hidden">
+            <div class="loading-spinner"></div>
+          </div>
+          
+          <div id="currentWeather" class="current-weather-content">
+            <div class="empty-state">
+              <span class="empty-icon">🌍</span>
+              <p>Tidak ada data cuaca</p>
+              <small>Cari kota untuk melihat informasi cuaca</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="card forecast-card-main">
+          <div class="card-header">
+            <h3 class="card-title">📅 Prakiraan 5 Hari</h3>
+          </div>
+
+          <div id="forecastLoading" class="loading-inline hidden">
+            <div class="loading-spinner"></div>
+          </div>
+
+          <div id="forecastMain" class="forecast-grid-main">
+            <div class="empty-state">
+              <p>Tidak ada data prakiraan</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="dashboard-right">
+        
+        <section class="card favorites-card">
+          <div class="card-header">
+            <h3 class="card-title">⭐ Kota Favorit</h3>
+          </div>
+          
+          <div id="favoritesEmpty" class="empty-state-small">
+            <p>Belum ada favorit</p>
+            <small>Klik ganda pada cuaca untuk menyimpan</small>
+          </div>
+          
+          <ul id="favoritesList" class="favorites-list hidden"></ul>
+        </section>
+
+        <section class="card status-card">
+          <div class="card-header">
+            <h3 class="card-title">🔧 Status Sistem</h3>
+          </div>
+          <div class="status-content">
+            <div class="status-item">
+              <span class="status-indicator online"></span>
+              <span class="status-label">Online (API OK)</span>
+            </div>
+            <div class="status-item">
+              <span class="status-indicator online"></span>
+              <span class="status-label">Auto Update: Aktif (5 menit)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card activity-card">
+          <div class="card-header">
+            <h3 class="card-title">📋 Log Aktivitas</h3>
+          </div>
+          <div id="activityLog" class="activity-log">
+            <div class="empty-state-small">
+              <small>Belum ada aktivitas</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="card info-card">
+          <div class="card-header">
+            <h3 class="card-title">ℹ️ Informasi</h3>
+          </div>
+          <div class="info-content">
+            <div class="info-row">
+              <span class="info-label">Lokasi:</span>
+              <span class="info-value" id="locationInfo">--</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Update Terakhir:</span>
+              <span class="info-value" id="lastUpdate">--</span>
+            </div>
+            <div class="info-note">
+              💡 Data diperbarui otomatis setiap 5 menit
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
